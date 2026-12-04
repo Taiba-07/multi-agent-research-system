@@ -1,0 +1,54 @@
+
+# ==========================================
+# CORE LANGCHAIN FRAMEWORK
+# ==========================================
+langchain
+langchain-core
+langchain-community
+langchain-classic
+
+# ==========================================
+# GOOGLE GEMINI INTEGRATION
+# ==========================================
+langchain-google-genai
+google-generativeai
+
+# ==========================================
+# WEB SEARCH - TAVILY
+# ==========================================
+tavily-python
+
+# ==========================================
+# WEB SCRAPING - BEAUTIFULSOUP
+# ==========================================
+beautifulsoup4
+requests
+lxml
+
+# ==========================================
+# ENVIRONMENT VARIABLES
+# ==========================================
+python-dotenv
+
+# ==========================================
+# ASYNC / HTTP SUPPORT
+# ==========================================
+httpx
+aiohttp
+
+# ==========================================
+# DATA HANDLING
+# ==========================================
+pydantic
+
+# ==========================================
+# UTILITIES
+# ==========================================
+tenacity
+typing-extensions
+
+# ==========================================
+# JUPYTER NOTEBOOK SUPPORT (OPTIONAL)
+# ==========================================
+ipykernel
+jupyter
