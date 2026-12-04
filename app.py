@@ -1,8 +1,31 @@
+
+import os
 import time
 import streamlit as st
-from agents import build_reader_agent, build_search_agent, writer_chain, critic_chain
 
-st.set_page_config(page_title="ResearchMind", page_icon="🔎", layout="wide")
+# ---------------------------------------------------------------
+# STREAMLIT CONFIGURATION
+# ---------------------------------------------------------------
+st.set_page_config(
+    page_title="ResearchMind",
+    page_icon="🔎",
+    layout="wide"
+)
+
+# Load API key from Streamlit Cloud Secrets
+# This must happen before importing agents.py
+try:
+    os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
+except (KeyError, FileNotFoundError):
+    pass
+
+# Import agents after configuring the API key
+from agents import (
+    build_reader_agent,
+    build_search_agent,
+    writer_chain,
+    critic_chain
+)
 
 # ---------------------------------------------------------------
 # STYLING
@@ -91,6 +114,7 @@ button[kind="secondary"]:hover, button[data-testid="stBaseButton-secondary"]:hov
 .footer { text-align: center; font-family: 'Space Mono', monospace; font-size: 11px; color: #4a4f5a; margin-top: 60px; }
 </style>
 """
+
 st.markdown(CSS, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------
@@ -156,6 +180,7 @@ if "results" in st.session_state:
 else:
     statuses = ["waiting"] * 4
     times = [None] * 4
+
 pipe_box.markdown(render_pipeline(statuses, times), unsafe_allow_html=True)
 
 # Left side: hero + input
@@ -275,7 +300,12 @@ if "results" in st.session_state:
     results = st.session_state.results
     st.markdown('<div class="results-title">Results</div>', unsafe_allow_html=True)
 
-    tab1, tab2, tab3, tab4 = st.tabs(["📄 Final Report", "🧐 Critic Review", "🔎 Search Results", "🌐 Scraped Content"])
+    tab1, tab2, tab3, tab4 = st.tabs([
+        "📄 Final Report",
+        "🧐 Critic Review",
+        "🔎 Search Results",
+        "🌐 Scraped Content"
+    ])
 
     with tab1:
         st.markdown(results["report"])
